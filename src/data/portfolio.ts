@@ -24,7 +24,7 @@ export const ENGINEER_CONTACT = {
   availability: "AVAILABLE FOR 2026/2027 ROLES",
   email: "abhinavps804@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/abhinavps",
-  resumePdfPath: "https://drive.google.com/file/d/135amhJBrtj7KnBZ9zhebJVS3wZd0-_0G/view?usp=sharing",
+  resumePdfPath: "https://drive.google.com/file/d/11cCF358aoA2dUk3oscnvFfpr7tClBXRi/view?usp=sharing",
   githubUrl: "https://github.com/abhinav4001",
   pitwallUrl: "https://github.com/abhinav4001/PITWALL",
 } as const;
