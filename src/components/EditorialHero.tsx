@@ -14,7 +14,7 @@ export function EditorialHero() {
     <section
       id="top"
       aria-label="Abhinav P S editorial hero"
-      className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden pt-28 sm:pt-32 pb-6 border-b border-[var(--hairline)]"
+      className="relative w-full min-h-[78svh] sm:min-h-[100svh] flex flex-col justify-between overflow-hidden pt-24 sm:pt-32 pb-6 border-b border-[var(--hairline)]"
       style={{ backgroundColor: "#0c0c0b", color: "var(--ink)" }}
     >
       {/* Curated Editorial Top Bar */}

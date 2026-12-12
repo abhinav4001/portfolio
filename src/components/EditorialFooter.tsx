@@ -160,7 +160,7 @@ export function EditorialFooter() {
           aria-hidden="true"
           className="mt-8 -mb-10 sm:-mb-14 select-none pointer-events-none overflow-hidden"
         >
-          <p className="font-serif-editorial text-[clamp(4.2rem,19vw,16rem)] leading-[0.8] tracking-[-0.04em] uppercase text-white/[0.06]">
+          <p className="font-serif-editorial text-[clamp(3.2rem,17.5vw,16rem)] leading-[0.8] tracking-[-0.04em] uppercase text-white/[0.06]">
             ABHINAV
           </p>
         </div>

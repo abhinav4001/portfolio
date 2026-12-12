@@ -33,7 +33,6 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -42,7 +41,6 @@
   body {
     margin: 0;
     overflow-x: clip;
-    overscroll-behavior-y: none;
     background-color: var(--bg-canvas);
     color: var(--ink);
   }

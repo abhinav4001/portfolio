@@ -175,7 +175,7 @@ export function HalftoneWordmarkHero({
       octx.clearRect(0, 0, w, h);
       octx.font = `${o.fontWeight} 100px ${o.fontFamily}`;
       const measured = octx.measureText(word).width;
-      const fitW = hwfFitSize(measured, w * 0.97);
+      const fitW = hwfFitSize(measured, w < 640 ? w * 0.92 : w * 0.97);
       const fitH = (h * (1 - o.crop * 2)) / 0.72;
       const fontSize = Math.max(32, Math.min(fitW, fitH));
 
@@ -326,7 +326,7 @@ export function HalftoneWordmarkHero({
     };
 
     const onMove = (e: PointerEvent) => {
-      if (!opts.current.interactive || reduced || e.pointerType !== "mouse") return;
+      if (!opts.current.interactive || reduced) return;
       const [lx, ly] = toLocal(e);
       px = lx;
       py = ly;

@@ -20,7 +20,7 @@ export function CredentialsSection() {
         <div className="mb-12 sm:mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2
             id="credentials-heading"
-            className="font-serif-editorial text-4xl sm:text-5xl lg:text-[60px] leading-[0.95] tracking-[-0.03em] uppercase text-[var(--ink)] [text-wrap:balance]"
+            className="font-serif-editorial text-[clamp(2rem,8.5vw,3.75rem)] leading-[0.95] tracking-[-0.03em] uppercase text-[var(--ink)] [text-wrap:balance]"
           >
             Credentials
           </h2>
