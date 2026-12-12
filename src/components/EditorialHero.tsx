@@ -35,7 +35,7 @@ export function EditorialHero() {
               onClick={handleScrollToWork}
               className="text-[var(--ink)] opacity-85 hover:opacity-100 hover:text-[var(--accent-bright)] transition-colors"
             >
-              Dossier ↓
+              Projects ↓
             </a>
             <a
               href={ENGINEER_CONTACT.githubUrl}
