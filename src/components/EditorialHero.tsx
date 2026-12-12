@@ -71,7 +71,7 @@ export function EditorialHero() {
           crop={0.03}
           grain={0.35}
           fontWeight={700}
-          height="clamp(300px, 56svh, 560px)"
+          height="clamp(170px, 44svh, 540px)"
         />
       </div>
     </section>

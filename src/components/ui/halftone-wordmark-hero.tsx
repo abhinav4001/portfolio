@@ -163,7 +163,7 @@ export function HalftoneWordmarkHero({
       canvas.height = Math.round(h * dpr);
 
       const o = opts.current;
-      const gap = w < 640 ? Math.max(o.dotGap, 9) : Math.max(4, o.dotGap);
+      const gap = w < 640 ? 4 : Math.max(4, o.dotGap);
 
       const off = document.createElement("canvas");
       off.width = w;
