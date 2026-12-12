@@ -66,7 +66,7 @@ export function EditorialHero() {
             ink: "#e9e4da",
             warm: "#ef3b43",
           }}
-          dotGap={5}
+          dotGap={7}
           radius={120}
           crop={0.03}
           grain={0.35}

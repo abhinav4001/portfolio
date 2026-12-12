@@ -134,7 +134,7 @@ export function HalftoneWordmarkHero({
     const root = rootRef.current;
     const canvas = canvasRef.current;
     if (!root || !canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
     if (!ctx) return;
 
     const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -158,12 +158,12 @@ export function HalftoneWordmarkHero({
       const rect = root.getBoundingClientRect();
       w = Math.max(1, Math.round(rect.width));
       h = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, w < 640 ? 1.5 : 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
 
       const o = opts.current;
-      const gap = w < 640 ? Math.max(o.dotGap, 8) : Math.max(3, o.dotGap);
+      const gap = w < 640 ? Math.max(o.dotGap, 9) : Math.max(4, o.dotGap);
 
       const off = document.createElement("canvas");
       off.width = w;
@@ -262,7 +262,7 @@ export function HalftoneWordmarkHero({
           y = s[1];
           vx = s[2];
           vy = s[3];
-          if (Math.abs(vx) + Math.abs(vy) > 0.02 || Math.abs(x - hx) + Math.abs(y - hy) > 0.05) {
+          if (Math.abs(vx) + Math.abs(vy) > 0.06 || Math.abs(x - hx) + Math.abs(y - hy) > 0.12) {
             moving = true;
           } else {
             x = hx;
@@ -308,7 +308,7 @@ export function HalftoneWordmarkHero({
     const loop = (now: number) => {
       raf = 0;
       if (!visible) return;
-      if (now - lastDraw >= 12.5) {
+      if (now - lastDraw >= 20) {
         lastDraw = now;
         draw(now);
       }
