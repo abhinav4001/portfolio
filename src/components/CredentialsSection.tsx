@@ -36,10 +36,10 @@ export function CredentialsSection() {
             className="shelf-spine liquid-frost group p-2 sm:p-2.5 transition-transform duration-200"
             style={{ transitionTimingFunction: "var(--ease-out-expo)" }}
           >
-            <div className="flex items-stretch gap-2 sm:gap-2.5">
+            <div className="flex flex-col sm:flex-row items-stretch gap-2 sm:gap-2.5">
               <div className="flex-1 min-w-0 rounded-xl px-4 py-4 sm:px-6 sm:py-5 bg-[var(--surface-paper)] border border-[var(--hairline)]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="min-w-0 flex items-center gap-3.5 sm:gap-5">
+                  <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                     <span className="font-mono-tech text-[11px] text-[var(--ink-muted)] shrink-0">
                       NO. 01
                     </span>
@@ -48,7 +48,7 @@ export function CredentialsSection() {
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <h3 className="font-serif-editorial text-2xl sm:text-[28px] leading-none text-[var(--ink)]">
+                      <h3 className="font-serif-editorial text-2xl sm:text-[28px] leading-tight text-[var(--ink)]">
                         {EXPERIENCE.company}
                       </h3>
                       <p className="mt-1 text-xs sm:text-sm text-[var(--ink-muted)]">
@@ -57,17 +57,17 @@ export function CredentialsSection() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                    <span className="inline-block px-2.5 py-0.5 border border-[var(--accent-bright)] text-[var(--accent-bright)] font-mono-tech text-[10px] font-medium tracking-[0.08em] uppercase rounded-[2px]">
+                  <div className="flex flex-wrap items-center gap-2 sm:justify-end shrink-0">
+                    <span className="inline-block px-2.5 py-0.5 border border-[var(--accent-bright)] text-[var(--accent-bright)] font-mono-tech text-[10px] font-medium tracking-[0.08em] uppercase rounded-[2px] whitespace-nowrap">
                       {EXPERIENCE.period}
                     </span>
-                    <span className="px-1.5 py-1 border border-[var(--hairline)] font-mono-tech text-[10px] tracking-[0.12em] text-[var(--ink-muted)]">
+                    <span className="px-2 py-0.5 border border-[var(--hairline)] font-mono-tech text-[10px] tracking-[0.12em] text-[var(--ink-muted)] whitespace-nowrap">
                       INTERN
                     </span>
                   </div>
                 </div>
 
-                <ul className="mt-3.5 pt-3 border-t border-[var(--hairline)] space-y-1.5 text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)]">
+                <ul className="mt-3.5 pt-3 border-t border-[var(--hairline)] space-y-2 text-xs sm:text-sm leading-relaxed text-[var(--ink-muted)]">
                   {EXPERIENCE.highlights.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5">
                       <span
@@ -85,8 +85,9 @@ export function CredentialsSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open GitHub Profile"
-                className="flex items-center justify-center px-2.5 sm:px-3.5 rounded-xl bg-white/[0.04] border border-[var(--hairline)] text-white/65 hover:text-[var(--accent-bright)] transition-colors shrink-0"
+                className="flex items-center justify-between sm:justify-center px-4 py-2.5 sm:px-3.5 rounded-xl bg-white/[0.04] border border-[var(--hairline)] text-white/70 hover:text-[var(--accent-bright)] transition-colors shrink-0 font-mono-tech text-[11px] tracking-[0.1em] uppercase"
               >
+                <span className="sm:hidden">View GitHub</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -97,9 +98,9 @@ export function CredentialsSection() {
             className="shelf-spine liquid-frost group p-2 sm:p-2.5 transition-transform duration-200"
             style={{ transitionTimingFunction: "var(--ease-out-expo)" }}
           >
-            <div className="flex items-stretch gap-2 sm:gap-2.5">
+            <div className="flex flex-col sm:flex-row items-stretch gap-2 sm:gap-2.5">
               <div className="flex-1 min-w-0 rounded-xl px-4 py-4 sm:px-6 sm:py-5 bg-[var(--surface-paper)] border border-[var(--hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="min-w-0 flex items-center gap-3.5 sm:gap-5">
+                <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5">
                   <span className="font-mono-tech text-[11px] text-[var(--ink-muted)] shrink-0">
                     NO. 02
                   </span>
@@ -117,11 +118,11 @@ export function CredentialsSection() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                  <span className="inline-block px-2.5 py-0.5 border border-[var(--accent-bright)] text-[var(--accent-bright)] font-mono-tech text-[10px] font-medium tracking-[0.08em] uppercase rounded-[2px]">
+                <div className="flex flex-wrap items-center gap-2 sm:justify-end shrink-0">
+                  <span className="inline-block px-2.5 py-0.5 border border-[var(--accent-bright)] text-[var(--accent-bright)] font-mono-tech text-[10px] font-medium tracking-[0.08em] uppercase rounded-[2px] whitespace-nowrap">
                     CGPA {EDUCATION.university.cgpa}
                   </span>
-                  <span className="px-1.5 py-1 border border-[var(--hairline)] font-mono-tech text-[10px] tracking-[0.12em] text-[var(--ink-muted)]">
+                  <span className="px-2 py-0.5 border border-[var(--hairline)] font-mono-tech text-[10px] tracking-[0.12em] text-[var(--ink-muted)] whitespace-nowrap">
                     {EDUCATION.university.period}
                   </span>
                 </div>
@@ -129,9 +130,10 @@ export function CredentialsSection() {
 
               <div
                 aria-hidden="true"
-                className="flex items-center justify-center px-2.5 sm:px-3.5 rounded-xl bg-white/[0.04] border border-[var(--hairline)] text-white/45 shrink-0 font-mono-tech text-[10px]"
+                className="flex items-center justify-between sm:justify-center px-4 py-2.5 sm:px-3.5 rounded-xl bg-white/[0.04] border border-[var(--hairline)] text-white/45 shrink-0 font-mono-tech text-[10px] tracking-[0.1em] uppercase"
               >
-                B.TECH
+                <span className="sm:hidden">Degree</span>
+                <span>B.TECH</span>
               </div>
             </div>
           </div>
