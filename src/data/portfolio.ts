@@ -6,7 +6,7 @@
  * CONTACT & RESUME:
  * - `email`: Line 25
  * - `linkedinUrl`: Line 27
- * - `resumePdfPath`: Line 28 (served from /public/Abhinav_P_S.pdf)
+ * - `resumePdfPath`: Line 27 (Google Drive resume link)
  *
  * PROJECT SCREENSHOTS (/public/projects/):
  * - `/projects/pitwall.png`
@@ -24,7 +24,7 @@ export const ENGINEER_CONTACT = {
   availability: "AVAILABLE FOR 2026/2027 ROLES",
   email: "abhinavps804@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/abhinavps",
-  resumePdfPath: "/Abhinav_P_S.pdf",
+  resumePdfPath: "https://drive.google.com/file/d/135amhJBrtj7KnBZ9zhebJVS3wZd0-_0G/view?usp=sharing",
   githubUrl: "https://github.com/abhinav4001",
   pitwallUrl: "https://github.com/abhinav4001/PITWALL",
 } as const;
