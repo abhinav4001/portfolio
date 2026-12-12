@@ -158,9 +158,9 @@ export function EditorialFooter() {
         {/* Subtle Tonal Oversized ABHINAV Watermark */}
         <div
           aria-hidden="true"
-          className="mt-8 -mb-10 sm:-mb-14 select-none pointer-events-none overflow-hidden"
+          className="mt-8 -mb-4 sm:-mb-12 select-none pointer-events-none overflow-hidden"
         >
-          <p className="font-serif-editorial text-[clamp(3.2rem,17.5vw,16rem)] leading-[0.8] tracking-[-0.04em] uppercase text-white/[0.06]">
+          <p className="font-serif-editorial text-[clamp(2rem,13.2vw,14rem)] leading-[0.85] tracking-[-0.04em] uppercase text-white/[0.06]">
             ABHINAV
           </p>
         </div>
