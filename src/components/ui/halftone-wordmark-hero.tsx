@@ -158,12 +158,12 @@ export function HalftoneWordmarkHero({
       const rect = root.getBoundingClientRect();
       w = Math.max(1, Math.round(rect.width));
       h = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, w < 640 ? 1.5 : 1.75);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
 
       const o = opts.current;
-      const gap = w < 640 ? Math.max(o.dotGap, 7) : Math.max(3, o.dotGap);
+      const gap = w < 640 ? Math.max(o.dotGap, 8) : Math.max(3, o.dotGap);
 
       const off = document.createElement("canvas");
       off.width = w;
@@ -302,7 +302,7 @@ export function HalftoneWordmarkHero({
         ctx.fill();
       }
 
-      awake = !reduced && (moving || ringAge < 900 || px > -1e4);
+      awake = !reduced && (moving || ringAge < 900);
     };
 
     const loop = (now: number) => {
@@ -326,7 +326,7 @@ export function HalftoneWordmarkHero({
     };
 
     const onMove = (e: PointerEvent) => {
-      if (!opts.current.interactive || reduced) return;
+      if (!opts.current.interactive || reduced || e.pointerType !== "mouse") return;
       const [lx, ly] = toLocal(e);
       px = lx;
       py = ly;
@@ -375,9 +375,12 @@ export function HalftoneWordmarkHero({
 
     const io = new IntersectionObserver((entries) => {
       visible = entries[0] ? entries[0].isIntersecting : true;
-      if (visible) {
+      if (!visible && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (visible) {
         draw(performance.now());
-        if (!reduced) wake();
+        if (!reduced && awake) wake();
       }
     });
     io.observe(root);
