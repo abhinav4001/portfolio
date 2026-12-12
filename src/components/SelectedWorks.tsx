@@ -24,7 +24,7 @@ export function SelectedWorks({ onOpenProject }: SelectedWorksProps) {
             id="selected-works-heading"
             className="font-serif-editorial text-4xl sm:text-5xl lg:text-[60px] leading-[0.95] tracking-[-0.03em] uppercase text-[var(--ink)] [text-wrap:balance]"
           >
-            Selected Works
+            Projects
           </h2>
           <p className="lede-pretty text-sm sm:text-base text-[var(--ink-muted)] sm:text-right">
             Full-stack telemetry, explainable clinical AI, and real-time computer vision.
