@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#F5F2EB"/>
+  <rect x="40" y="40" width="1120" height="670" rx="12" fill="#FCFBF8" stroke="#141416" stroke-opacity="0.12"/>
+  <line x1="40" y1="108" x2="1160" y2="108" stroke="#141416" stroke-opacity="0.1"/>
+  <rect x="76" y="68" width="10" height="10" fill="#B81D24"/>
+  <text x="100" y="78" fill="#B81D24" font-family="monospace" font-size="14" letter-spacing="2">AEVORIX // CLINICAL RAG, XAI &amp; BIOMETRIC EHR ARCHITECTURE</text>
+  <text x="980" y="78" fill="#585651" font-family="monospace" font-size="14">JUL 2026 — PRESENT</text>
+
+  <!-- Node 1: Clinical RAG -->
+  <rect x="76" y="154" width="320" height="230" rx="8" fill="#F5F2EB" stroke="#141416" stroke-opacity="0.14"/>
+  <text x="104" y="196" fill="#B81D24" font-family="monospace" font-size="13">01 · CLINICAL RAG</text>
+  <text x="104" y="238" fill="#141416" font-family="Georgia, serif" font-size="30">Sentence</text>
+  <text x="104" y="272" fill="#141416" font-family="Georgia, serif" font-size="30">Transformers</text>
+  <text x="104" y="316" fill="#585651" font-family="monospace" font-size="14">+ FAISS Vector Index</text>
+  <text x="104" y="346" fill="#585651" font-family="monospace" font-size="14">Hierarchical Lab Parsing</text>
+
+  <!-- Node 2: XAI Risk Scoring -->
+  <rect x="440" y="154" width="320" height="230" rx="8" fill="#141416"/>
+  <text x="468" y="196" fill="#D9262E" font-family="monospace" font-size="13">02 · EXPLAINABLE AI</text>
+  <text x="468" y="238" fill="#FCFBF8" font-family="Georgia, serif" font-size="30">SHAP &amp; LIME</text>
+  <text x="468" y="272" fill="#FCFBF8" font-family="Georgia, serif" font-size="30">Risk Scoring</text>
+  <text x="468" y="316" fill="#B5B2AA" font-family="monospace" font-size="14">Feature-Level Attribution</text>
+  <text x="468" y="346" fill="#B5B2AA" font-family="monospace" font-size="14">Medication Risk Alerts</text>
+
+  <!-- Node 3: Biometric & Blockchain EHR -->
+  <rect x="804" y="154" width="320" height="230" rx="8" fill="#F5F2EB" stroke="#141416" stroke-opacity="0.14"/>
+  <text x="832" y="196" fill="#B81D24" font-family="monospace" font-size="13">03 · EHR SECURITY</text>
+  <text x="832" y="238" fill="#141416" font-family="Georgia, serif" font-size="30">ESP32 NFC &amp;</text>
+  <text x="832" y="272" fill="#141416" font-family="Georgia, serif" font-size="30">SHA-256 Audit</text>
+  <text x="832" y="316" fill="#585651" font-family="monospace" font-size="14">FastAPI + PostgreSQL</text>
+  <text x="832" y="346" fill="#585651" font-family="monospace" font-size="14">5-Role RBAC Enforcement</text>
+
+  <line x1="396" y1="269" x2="440" y2="269" stroke="#B81D24" stroke-width="2"/>
+  <line x1="760" y1="269" x2="804" y2="269" stroke="#141416" stroke-opacity="0.4" stroke-width="2"/>
+
+  <!-- Bottom Attribution Bar -->
+  <rect x="76" y="432" width="1048" height="224" rx="8" fill="#ECE7DC" stroke="#141416" stroke-opacity="0.1"/>
+  <text x="108" y="484" fill="#141416" font-family="monospace" font-weight="600" font-size="16">SHAP FEATURE ATTRIBUTION // SAMPLE CLINICAL ALERT</text>
+  <rect x="108" y="514" width="460" height="22" rx="4" fill="#B81D24"/>
+  <text x="586" y="530" fill="#141416" font-family="monospace" font-size="14">eGFR Delta (+0.42 risk contribution)</text>
+  <rect x="108" y="554" width="310" height="22" rx="4" fill="#141416"/>
+  <text x="436" y="570" fill="#141416" font-family="monospace" font-size="14">Drug Interaction Flag (+0.29)</text>
+  <rect x="108" y="594" width="180" height="22" rx="4" fill="#585651"/>
+  <text x="306" y="610" fill="#141416" font-family="monospace" font-size="14">Longitudinal Age Factor (+0.14)</text>
+</svg>

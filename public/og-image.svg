@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F5F2EB"/>
+  <rect x="44" y="44" width="1112" height="542" rx="14" fill="#FCFBF8" stroke="#141416" stroke-opacity="0.12"/>
+  <line x1="44" y1="124" x2="1156" y2="124" stroke="#141416" stroke-opacity="0.1"/>
+  <line x1="44" y1="506" x2="1156" y2="506" stroke="#141416" stroke-opacity="0.1"/>
+
+  <!-- Bespoke open-frame A monogram -->
+  <path d="M84 102L96 68H100L112 102" stroke="#141416" stroke-width="3.2" stroke-linecap="square"/>
+  <path d="M90 92H106" stroke="#141416" stroke-width="2.8" stroke-linecap="square"/>
+  <circle cx="114" cy="70" r="3" fill="#B81D24"/>
+
+  <text x="132" y="91" fill="#585651" font-family="monospace" font-size="15" letter-spacing="2">ABHINAV P S // @ABHINAV4001</text>
+  <text x="955" y="91" fill="#B81D24" font-family="monospace" font-size="15" letter-spacing="2">FULL-STACK &amp; AI</text>
+
+  <text x="84" y="275" fill="#141416" font-family="Georgia, serif" font-size="94">SOFTWARE</text>
+  <text x="84" y="372" fill="#141416" font-family="Georgia, serif" font-style="italic" font-size="94">ENGINEER</text>
+
+  <rect x="920" y="215" width="196" height="196" rx="12" fill="#141416"/>
+  <rect x="920" y="215" width="196" height="6" fill="#B81D24"/>
+  <text x="946" y="266" fill="#F5F2EB" font-family="monospace" font-size="13" letter-spacing="2">KERALA, IN</text>
+  <text x="946" y="346" fill="#F5F2EB" font-family="Georgia, serif" font-size="52">7.89</text>
+  <text x="946" y="382" fill="#9E9C96" font-family="monospace" font-size="12" letter-spacing="1">CGPA · B.TECH CSE</text>
+
+  <text x="84" y="552" fill="#585651" font-family="monospace" font-size="15" letter-spacing="2">REACT · TYPESCRIPT · PYTHON · FASTAPI · APPLIED AI</text>
+</svg>

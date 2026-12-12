@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Minimalist geometric open-frame 'A' monogram with angled precision slash + crimson accent dot -->
+  <path
+    d="M14 52L29.5 11H34.5L50 52"
+    stroke="#141416"
+    stroke-width="4.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M21.5 39H40.5"
+    stroke="#141416"
+    stroke-width="4"
+    stroke-linecap="square"
+  />
+  <circle cx="48" cy="14" r="4" fill="#B81D24"/>
+</svg>
