@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
+import { AboutSection } from "@/components/AboutSection";
 import { CaseStudySheet } from "@/components/CaseStudySheet";
 import { CredentialsSection } from "@/components/CredentialsSection";
 import { EditorialFooter } from "@/components/EditorialFooter";
@@ -62,6 +63,7 @@ export function App() {
 
         <main id="main-content" className="flex-1">
           <EditorialHero />
+          <AboutSection />
           <SelectedWorks onOpenProject={setSelectedProject} />
           <CredentialsSection />
         </main>

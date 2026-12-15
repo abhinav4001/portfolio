@@ -75,6 +75,18 @@ export function SelectedWorks({ onOpenProject }: SelectedWorksProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  {pitwall.links.live && (
+                    <a
+                      href={pitwall.links.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-md font-mono-tech text-xs font-medium tracking-[0.06em] text-white"
+                      style={{ backgroundColor: "var(--accent)" }}
+                    >
+                      <span>LIVE SITE</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => onOpenProject(pitwall)}
@@ -133,6 +145,18 @@ export function SelectedWorks({ onOpenProject }: SelectedWorksProps) {
                     </div>
 
                     <div className="flex items-center gap-2">
+                      {project.links.live && (
+                        <a
+                          href={project.links.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-md font-mono-tech text-[11px] font-medium tracking-[0.06em] text-white"
+                          style={{ backgroundColor: "var(--accent)" }}
+                        >
+                          <span>LIVE</span>
+                          <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      )}
                       <button
                         type="button"
                         onClick={() => onOpenProject(project)}

@@ -9,6 +9,7 @@ interface FloatingNavProps {
 }
 
 const NAV_LINKS = [
+  { href: "#about", label: "About" },
   { href: "#work", label: "Projects" },
   { href: "#credentials", label: "Credentials" },
   { href: "#contact", label: "Contact" },
@@ -186,9 +187,10 @@ export function FloatingNav({ onOpenProject }: FloatingNavProps) {
                   <ul className="space-y-1" role="list">
                     {[
                       { href: "#top", code: "00", label: "Home" },
-                      { href: "#work", code: "01", label: "Projects" },
-                      { href: "#credentials", code: "02", label: "Credentials & Toolbox" },
-                      { href: "#contact", code: "03", label: "Contact" },
+                      { href: "#about", code: "01", label: "About" },
+                      { href: "#work", code: "02", label: "Projects" },
+                      { href: "#credentials", code: "03", label: "Credentials & Toolbox" },
+                      { href: "#contact", code: "04", label: "Contact" },
                     ].map((item) => (
                       <li key={item.href}>
                         <a

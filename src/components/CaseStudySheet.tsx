@@ -245,7 +245,7 @@ export function CaseStudySheet({ project, onClose, onSelectProject }: CaseStudyS
                     rel="noopener noreferrer"
                     className="btn-tactile inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white text-[#141416] font-mono-tech text-xs font-medium tracking-[0.06em]"
                   >
-                    <span>LIVE DEMO</span>
+                    <span>LIVE SITE</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
                   </a>
                 )}

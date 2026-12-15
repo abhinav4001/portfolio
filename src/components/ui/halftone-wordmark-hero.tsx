@@ -56,19 +56,21 @@ export function hwfStep(
   px: number,
   py: number,
   r: number,
+  dtScale = 1,
 ): [number, number, number, number] {
   const dx = x - px;
   const dy = y - py;
   const d2 = dx * dx + dy * dy;
   if (r > 0 && d2 < r * r) {
     const d = Math.sqrt(d2) + 0.001;
-    const f = (1 - d / r) * 2.6;
+    const f = (1 - d / r) * 2.6 * dtScale;
     vx += (dx / d) * f;
     vy += (dy / d) * f;
   }
-  vx = (vx + (hx - x) * 0.075) * 0.82;
-  vy = (vy + (hy - y) * 0.075) * 0.82;
-  return [x + vx, y + vy, vx, vy];
+  const damp = Math.pow(0.82, dtScale);
+  vx = (vx + (hx - x) * 0.075 * dtScale) * damp;
+  vy = (vy + (hy - y) * 0.075 * dtScale) * damp;
+  return [x + vx * dtScale, y + vy * dtScale, vx, vy];
 }
 
 export function hwfWarmth(x: number, y: number, hx: number, hy: number, span: number): number {
@@ -216,7 +218,7 @@ export function HalftoneWordmarkHero({
       dots = new Float32Array(temp);
     };
 
-    const draw = (now: number) => {
+    const draw = (now: number, dtScale = 1) => {
       const o = opts.current;
       const inkRgb = hwfHex(o.colors.ink) ?? [233, 228, 218];
       const warmRgb = hwfHex(o.colors.warm) ?? [239, 59, 67];
@@ -225,7 +227,8 @@ export function HalftoneWordmarkHero({
       ctx.fillStyle = o.colors.background;
       ctx.fillRect(0, 0, w, h);
 
-      const r = o.interactive && !reduced ? Math.max(0, o.radius) : 0;
+      const baseR = w < 640 ? Math.min(o.radius, 76) : o.radius;
+      const r = o.interactive && !reduced ? Math.max(0, baseR) : 0;
       const ringAge = ring.t < 0 ? 1e9 : now - ring.t;
       const ringR = ringAge * 0.9;
       let moving = false;
@@ -252,12 +255,12 @@ export function HalftoneWordmarkHero({
             const d = Math.sqrt(dx * dx + dy * dy) + 0.001;
             const band = 1 - Math.min(1, Math.abs(d - ringR) / 26);
             if (band > 0) {
-              const f = band * 3.2 * (1 - ringAge / 900);
+              const f = band * 3.2 * (1 - ringAge / 900) * dtScale;
               vx += (dx / d) * f;
               vy += (dy / d) * f;
             }
           }
-          const s = hwfStep(x, y, vx, vy, hx, hy, px, py, r);
+          const s = hwfStep(x, y, vx, vy, hx, hy, px, py, r, dtScale);
           x = s[0];
           y = s[1];
           vx = s[2];
@@ -308,16 +311,19 @@ export function HalftoneWordmarkHero({
     const loop = (now: number) => {
       raf = 0;
       if (!visible) return;
-      if (now - lastDraw >= 20) {
-        lastDraw = now;
-        draw(now);
-      }
+      const elapsed = lastDraw > 0 ? now - lastDraw : 16.667;
+      lastDraw = now;
+      const dtScale = Math.min(2, Math.max(0.4, elapsed / 16.667));
+      draw(now, dtScale);
       if (awake) raf = requestAnimationFrame(loop);
     };
 
     const wake = () => {
       awake = true;
-      if (!raf && visible) raf = requestAnimationFrame(loop);
+      if (!raf && visible) {
+        lastDraw = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
     };
 
     const toLocal = (e: PointerEvent): [number, number] => {
@@ -339,10 +345,20 @@ export function HalftoneWordmarkHero({
       wake();
     };
 
+    const onUpOrCancel = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") {
+        px = -1e5;
+        py = -1e5;
+        wake();
+      }
+    };
+
     const onDown = (e: PointerEvent) => {
       if (!opts.current.interactive || reduced) return;
       if ((e.target as HTMLElement | null)?.closest("a,button")) return;
       const [lx, ly] = toLocal(e);
+      px = lx;
+      py = ly;
       ring = { x: lx, y: ly, t: performance.now() };
       wake();
     };
@@ -361,9 +377,11 @@ export function HalftoneWordmarkHero({
     draw(performance.now());
     if (!reduced) wake();
 
-    root.addEventListener("pointermove", onMove);
+    root.addEventListener("pointermove", onMove, { passive: true });
     root.addEventListener("pointerleave", onLeave);
-    root.addEventListener("pointerdown", onDown);
+    root.addEventListener("pointerdown", onDown, { passive: true });
+    root.addEventListener("pointerup", onUpOrCancel, { passive: true });
+    root.addEventListener("pointercancel", onUpOrCancel, { passive: true });
     motionQuery?.addEventListener?.("change", onMotionChange);
 
     const ro = new ResizeObserver(() => {
@@ -409,6 +427,8 @@ export function HalftoneWordmarkHero({
         root.removeEventListener("pointermove", onMove);
         root.removeEventListener("pointerleave", onLeave);
         root.removeEventListener("pointerdown", onDown);
+        root.removeEventListener("pointerup", onUpOrCancel);
+        root.removeEventListener("pointercancel", onUpOrCancel);
         motionQuery?.removeEventListener?.("change", onMotionChange);
         document.fonts.removeEventListener?.("loadingdone", reloadOnFont);
       };
@@ -422,6 +442,8 @@ export function HalftoneWordmarkHero({
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
       root.removeEventListener("pointerdown", onDown);
+      root.removeEventListener("pointerup", onUpOrCancel);
+      root.removeEventListener("pointercancel", onUpOrCancel);
       motionQuery?.removeEventListener?.("change", onMotionChange);
     };
   }, [wordmark, colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight]);

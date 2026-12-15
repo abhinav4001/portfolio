@@ -26,7 +26,25 @@ export const ENGINEER_CONTACT = {
   linkedinUrl: "https://www.linkedin.com/in/abhinavps",
   resumePdfPath: "https://drive.google.com/file/d/11cCF358aoA2dUk3oscnvFfpr7tClBXRi/view?usp=sharing",
   githubUrl: "https://github.com/abhinav4001",
-  pitwallUrl: "https://github.com/abhinav4001/PITWALL",
+  pitwallUrl: "https://pitwall.abhinavps.me",
+} as const;
+
+export const ABOUT_ME = {
+  kicker: "WHO I AM & WHAT I BUILD",
+  headline: "Final-year CS engineer turning complex data into fast, interactive software.",
+  paragraphs: [
+    "I'm Abhinav P S, a B.Tech Computer Science & Engineering student at SNM Institute of Management and Technology (2023–2027), based in Thrissur, Kerala. I work across the full stack—from designing FastAPI backends and PostgreSQL schemas to building responsive React and Three.js interfaces.",
+    "I gravitate toward real-world data pipelines that demand clarity: live Formula 1 telemetry and pit-strategy modelling in PitWall, explainable clinical RAG with SHAP and LIME in AEVORIX, and real-time road sign classification with TensorFlow and OpenCV.",
+    "Previously, I interned as a Web Development Intern at Small Binary LLP, building React UI components and integrating REST APIs with MySQL on Microsoft Azure. I'm currently shipping PitWall and open to 2026/2027 software engineering and applied AI roles.",
+  ],
+  facts: [
+    { label: "BASE", value: "Thrissur, Kerala" },
+    { label: "DEGREE", value: "B.Tech CSE · 2023–2027" },
+    { label: "FOCUS", value: "Full-Stack, 3D Web & Applied AI" },
+    { label: "EXPERIENCE", value: "Web Dev Intern · Small Binary LLP" },
+    { label: "SHIPPED", value: "pitwall.abhinavps.me", href: "https://pitwall.abhinavps.me" },
+    { label: "STATUS", value: "Available for 2026/2027 roles" },
+  ],
 } as const;
 
 export const EDUCATION = {
@@ -118,10 +136,11 @@ export const PROJECTS: readonly ProjectItem[] = [
       "PostgreSQL",
       "GitHub Actions",
     ],
-    status: "CI-VERIFIED",
+    status: "LIVE · CI-VERIFIED",
     metricBadge: "20+ FASTAPI ENDPOINTS · 3D CIRCUIT",
     links: {
       github: "https://github.com/abhinav4001/PITWALL",
+      live: "https://pitwall.abhinavps.me",
     },
     caseStudy: {
       problem:
