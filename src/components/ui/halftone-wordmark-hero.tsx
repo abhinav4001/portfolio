@@ -63,13 +63,13 @@ export function hwfStep(
   const d2 = dx * dx + dy * dy;
   if (r > 0 && d2 < r * r) {
     const d = Math.sqrt(d2) + 0.001;
-    const f = (1 - d / r) * 2.6 * dtScale;
+    const f = (1 - d / r) * 1.7 * dtScale;
     vx += (dx / d) * f;
     vy += (dy / d) * f;
   }
-  const damp = Math.pow(0.82, dtScale);
-  vx = (vx + (hx - x) * 0.075 * dtScale) * damp;
-  vy = (vy + (hy - y) * 0.075 * dtScale) * damp;
+  const damp = Math.pow(0.85, dtScale);
+  vx = (vx + (hx - x) * 0.048 * dtScale) * damp;
+  vy = (vy + (hy - y) * 0.048 * dtScale) * damp;
   return [x + vx * dtScale, y + vy * dtScale, vx, vy];
 }
 
@@ -227,10 +227,10 @@ export function HalftoneWordmarkHero({
       ctx.fillStyle = o.colors.background;
       ctx.fillRect(0, 0, w, h);
 
-      const baseR = w < 640 ? Math.min(o.radius, 76) : o.radius;
+      const baseR = w < 640 ? Math.min(o.radius, Math.max(36, Math.round(w * 0.12))) : o.radius;
       const r = o.interactive && !reduced ? Math.max(0, baseR) : 0;
       const ringAge = ring.t < 0 ? 1e9 : now - ring.t;
-      const ringR = ringAge * 0.9;
+      const ringR = ringAge * 0.62;
       let moving = false;
 
       // Batch resting dots into one path for 120fps performance
@@ -249,13 +249,13 @@ export function HalftoneWordmarkHero({
         const dotR = dots[j + 6] ?? 1;
 
         if (!reduced) {
-          if (ringAge < 900) {
+          if (ringAge < 1100) {
             const dx = hx - ring.x;
             const dy = hy - ring.y;
             const d = Math.sqrt(dx * dx + dy * dy) + 0.001;
             const band = 1 - Math.min(1, Math.abs(d - ringR) / 26);
             if (band > 0) {
-              const f = band * 3.2 * (1 - ringAge / 900) * dtScale;
+              const f = band * 2.0 * (1 - ringAge / 1100) * dtScale;
               vx += (dx / d) * f;
               vy += (dy / d) * f;
             }
@@ -305,7 +305,7 @@ export function HalftoneWordmarkHero({
         ctx.fill();
       }
 
-      awake = !reduced && (moving || ringAge < 900);
+      awake = !reduced && (moving || ringAge < 1100);
     };
 
     const loop = (now: number) => {
@@ -359,7 +359,9 @@ export function HalftoneWordmarkHero({
       const [lx, ly] = toLocal(e);
       px = lx;
       py = ly;
-      ring = { x: lx, y: ly, t: performance.now() };
+      if (e.pointerType === "mouse") {
+        ring = { x: lx, y: ly, t: performance.now() };
+      }
       wake();
     };
 

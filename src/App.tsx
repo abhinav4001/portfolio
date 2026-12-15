@@ -12,9 +12,18 @@ import type { ProjectItem } from "@/data/portfolio";
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (reduced) return;
 
@@ -24,6 +33,7 @@ export function App() {
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    lenis.scrollTo(0, { immediate: true });
 
     let raf = 0;
     const loop = (time: number) => {
@@ -42,12 +52,12 @@ export function App() {
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (selectedProject) {
+    if (selectedProject || menuOpen) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [selectedProject]);
+  }, [selectedProject, menuOpen]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -59,7 +69,7 @@ export function App() {
           Skip to main content
         </a>
 
-        <FloatingNav onOpenProject={setSelectedProject} />
+        <FloatingNav onOpenProject={setSelectedProject} onMenuOpenChange={setMenuOpen} />
 
         <main id="main-content" className="flex-1">
           <EditorialHero />

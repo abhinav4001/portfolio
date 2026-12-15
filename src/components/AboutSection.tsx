@@ -79,7 +79,7 @@ export function AboutSection() {
                   <dt className="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-[var(--ink-muted)] shrink-0">
                     {fact.label}
                   </dt>
-                  <dd className="text-xs sm:text-sm font-medium text-right text-[var(--ink)]">
+                  <dd className="min-w-0 break-words text-xs sm:text-sm font-medium text-right text-[var(--ink)]">
                     {"href" in fact && fact.href ? (
                       <a
                         href={fact.href}

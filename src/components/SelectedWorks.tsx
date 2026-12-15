@@ -48,7 +48,10 @@ export function SelectedWorks({ onOpenProject }: SelectedWorksProps) {
                 <img
                   src={pitwall.image}
                   alt={pitwall.imageAlt}
+                  width={pitwall.imageWidth}
+                  height={pitwall.imageHeight}
                   loading="lazy"
+                  decoding="async"
                   className="work-image w-full aspect-[16/9] object-cover"
                 />
 
@@ -57,7 +60,10 @@ export function SelectedWorks({ onOpenProject }: SelectedWorksProps) {
                     <img
                       src={pitwall.secondaryImage}
                       alt="PitWall tyre degradation and lap telemetry view"
+                      width={pitwall.secondaryImageWidth}
+                      height={pitwall.secondaryImageHeight}
                       loading="lazy"
+                      decoding="async"
                       className="w-full aspect-[16/10] object-cover rounded-[4px]"
                     />
                   </div>
@@ -122,7 +128,10 @@ export function SelectedWorks({ onOpenProject }: SelectedWorksProps) {
                   <img
                     src={project.image}
                     alt={project.imageAlt}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                     loading="lazy"
+                    decoding="async"
                     className="work-image w-full h-full object-cover"
                   />
                 </div>

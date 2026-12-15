@@ -131,6 +131,9 @@ export function CaseStudySheet({ project, onClose, onSelectProject }: CaseStudyS
                 <img
                   src={project.image}
                   alt={project.imageAlt}
+                  width={project.imageWidth}
+                  height={project.imageHeight}
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               </div>

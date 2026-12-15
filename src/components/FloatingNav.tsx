@@ -6,6 +6,7 @@ import "./frost.css";
 
 interface FloatingNavProps {
   onOpenProject: (project: ProjectItem) => void;
+  onMenuOpenChange?: (open: boolean) => void;
 }
 
 const NAV_LINKS = [
@@ -15,7 +16,7 @@ const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ] as const;
 
-export function FloatingNav({ onOpenProject }: FloatingNavProps) {
+export function FloatingNav({ onOpenProject, onMenuOpenChange }: FloatingNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -25,6 +26,7 @@ export function FloatingNav({ onOpenProject }: FloatingNavProps) {
   const quickProjects = PROJECTS.slice(0, 2);
 
   useEffect(() => {
+    onMenuOpenChange?.(menuOpen);
     if (menuOpen) {
       wasOpen.current = true;
       document.body.style.overflow = "hidden";
@@ -43,7 +45,7 @@ export function FloatingNav({ onOpenProject }: FloatingNavProps) {
         document.body.style.overflow = "";
       }
     };
-  }, [menuOpen]);
+  }, [menuOpen, onMenuOpenChange]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -91,6 +93,10 @@ export function FloatingNav({ onOpenProject }: FloatingNavProps) {
           {/* Bespoke open-frame geometric monogram + ABHINAV P S */}
           <a
             href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              handleJump("#top");
+            }}
             className="font-serif-editorial flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full text-xs sm:text-sm font-bold tracking-[-0.01em] uppercase text-[var(--ink)] hover:text-[var(--accent-bright)] transition-colors"
           >
             <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -112,6 +118,10 @@ export function FloatingNav({ onOpenProject }: FloatingNavProps) {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleJump(item.href);
+                  }}
                   className="font-serif-editorial px-3.5 py-1.5 rounded-full text-sm font-semibold tracking-[-0.01em] text-[var(--ink)]/90 hover:text-white hover:bg-white/[0.08] transition-colors whitespace-nowrap"
                 >
                   {item.label}
@@ -272,6 +282,10 @@ export function FloatingNav({ onOpenProject }: FloatingNavProps) {
                         <img
                           src={project.image}
                           alt={project.imageAlt}
+                          width={project.imageWidth}
+                          height={project.imageHeight}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                       </div>

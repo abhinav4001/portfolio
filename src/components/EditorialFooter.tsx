@@ -147,6 +147,10 @@ export function EditorialFooter() {
             <li>
               <a
                 href="#top"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className="inline-flex items-center gap-1 text-[var(--accent-bright)] hover:text-white transition-colors"
               >
                 <span>BACK TO TOP</span>

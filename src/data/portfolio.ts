@@ -9,10 +9,10 @@
  * - `resumePdfPath`: Line 27 (Google Drive resume link)
  *
  * PROJECT SCREENSHOTS (/public/projects/):
- * - `/projects/pitwall.png`
- * - `/projects/pitwall-telemetry.png`
+ * - `/projects/pitwall.webp`
+ * - `/projects/pitwall-telemetry.webp`
  * - `/projects/aevorix.svg`
- * - `/projects/traffic-sign.png`
+ * - `/projects/traffic-sign.webp`
  * ============================================================================
  */
 
@@ -97,7 +97,11 @@ export interface ProjectItem {
   readonly domainCode: DomainCode;
   readonly stamp: string;
   readonly image: string;
+  readonly imageWidth: number;
+  readonly imageHeight: number;
   readonly secondaryImage?: string;
+  readonly secondaryImageWidth?: number;
+  readonly secondaryImageHeight?: number;
   readonly imageAlt: string;
   readonly coreStack: readonly string[];
   readonly status: string;
@@ -123,8 +127,12 @@ export const PROJECTS: readonly ProjectItem[] = [
     category: "Full-Stack",
     domainCode: "WEB",
     stamp: "FLAGSHIP",
-    image: "/projects/pitwall.png",
-    secondaryImage: "/projects/pitwall-telemetry.png",
+    image: "/projects/pitwall.webp",
+    imageWidth: 1400,
+    imageHeight: 744,
+    secondaryImage: "/projects/pitwall-telemetry.webp",
+    secondaryImageWidth: 1400,
+    secondaryImageHeight: 729,
     imageAlt: "PitWall Formula 1 race strategy and 3D circuit telemetry interface",
     coreStack: [
       "Python",
@@ -176,6 +184,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     domainCode: "AI",
     stamp: "IN PROGRESS",
     image: "/projects/aevorix.svg",
+    imageWidth: 1200,
+    imageHeight: 750,
     imageAlt: "AEVORIX Clinical RAG, SHAP/LIME XAI, and Biometric EHR architecture",
     coreStack: [
       "Python",
@@ -225,7 +235,9 @@ export const PROJECTS: readonly ProjectItem[] = [
     category: "AI / ML",
     domainCode: "AI",
     stamp: "OPENCV + CNN",
-    image: "/projects/traffic-sign.png",
+    image: "/projects/traffic-sign.webp",
+    imageWidth: 1067,
+    imageHeight: 705,
     imageAlt: "AI-Based Real-Time Traffic Sign Detection System screenshot",
     coreStack: ["Python", "TensorFlow", "OpenCV", "NumPy"],
     status: "COMPLETE",
