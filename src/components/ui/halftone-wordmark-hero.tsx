@@ -458,7 +458,7 @@ export function HalftoneWordmarkHero({
       className={`surface-grain relative w-full overflow-hidden select-none ${className ?? ""}`}
       style={{
         height,
-        touchAction: "pan-y",
+        touchAction: "none",
         backgroundColor: colors.background,
       }}
     >
